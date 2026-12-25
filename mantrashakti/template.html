@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#5a150b">
 <title>2027 horoscope by rashi</title>
-<meta name="claude:search" content="A 2027 Vedic horoscope page for all twelve Moon signs. Readers pick a rashi on a zodiac wheel, or find it from the first sound of a name, then read career, money, love, health, month-by-month support and a mantra. Wine red, cream and gold. Also called rashifal.">
+<meta name="claude:search" content="A 2027 Vedic horoscope page for all twelve Moon signs. Readers pick a rashi on a zodiac wheel, or find it from the first sound of a name, then read career, money, love and health in long dated sections with remedies, month-by-month support and a mantra. Wine red, cream and gold. Also called rashifal.">
 <meta name="description" content="Detailed 2027 rashifal for all 12 Moon signs: career, money, love, health, best months, Guru and Shani transit dates, and a mantra for the year.">
 <meta property="og:title" content="2027 horoscope by rashi | Mantra Shakti">
 <meta property="og:description" content="Find your Moon sign and read your year: career, money, love, health and a mantra.">
@@ -51,14 +51,18 @@ figure{margin:0}figcaption{font-size:15px;color:var(--muted)}figcaption strong{c
 .bars{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:190px}
 .bars li{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;height:100%}
 .bars li::before{content:"";flex:1}.bars i{width:100%;background:#dfb58d;border-radius:5px 5px 0 0;flex:0 1 auto;max-height:calc(100% - 46px)}.bars .hi i{background:#a62e14}
-.areas{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(24px,5vw,64px);margin:38px 0;padding-top:30px;border-top:1px solid var(--line)}.areas p{margin:0}
+.jump{position:static;background:none;border:0;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;gap:10px}.jump a{border:1px solid #c9966a;border-radius:99px;padding:10px 18px;color:var(--wine)}.jump a:hover{background:var(--sand)}
+.area{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.area h3{font:700 clamp(29px,3.4vw,38px)/1.1 "Cormorant Garamond",Georgia,serif;margin-bottom:12px}h4{margin:20px 0 4px;font-size:16px;color:#a62e14}.area .txt p{margin:0}
+.rem{position:sticky;top:88px;background:var(--sand);border-radius:18px;padding:24px;font-size:16px}.rem h4{margin:0 0 8px;font-size:19px;color:var(--wine)}.rem .rm{font-size:28px;color:#a62e14;margin:0 0 8px}.rem ul{margin:0;padding-left:18px}.rem li+li{margin-top:9px}
+.shani{background:var(--wine);color:#fff3da;border-radius:18px;padding:24px;margin-top:40px}.shani h3{color:#ffd978}.shani p{margin:0;max-width:none}.th{margin-top:40px}
 table{width:100%;border-collapse:collapse;font-size:16px}th{text-align:left;font-size:14px;color:var(--muted)}td,th{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700;color:var(--wine)}
 .mantra{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:var(--wine);color:#fff3da;border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:40px}.mantra strong{display:block;font-size:clamp(32px,4.4vw,48px);line-height:1.35;font-weight:400;color:#ffd978}
 .sand{background:var(--sand)}.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 26px;margin-top:20px}.letters a{text-decoration:none;border-top:1px solid #d9b48f;padding:12px 0}.letters b{display:block;color:var(--wine)}.letters a:hover b{text-decoration:underline}.letters span{display:block;font-size:19px;word-spacing:.3em}.letters small{display:block;font-size:14px;color:var(--muted)}
 .dates{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.dates b{display:block;font:700 30px/1.1 "Cormorant Garamond",serif;color:#a62e14;margin-bottom:6px}.dates li{border-top:2px solid #d59a2f;padding-top:12px;font-size:16px}
 footer{background:var(--deep);color:#f0d6b8;font-size:15px}footer .in{display:grid;grid-template-columns:1.6fr 1fr;gap:30px}
-@media(max-width:900px){.hero .in,.two,.mantra{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(6,minmax(0,1fr))}.dates,.letters{grid-template-columns:1fr 1fr}nav .o{display:none}}
-@media(max-width:600px){nav .in{gap:12px}.brand{font-size:19px}.brand span{display:none}nav .btn{padding:8px 14px}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}.areas,footer .in{grid-template-columns:minmax(0,1fr)}.read>header{align-items:flex-start;flex-direction:column;gap:4px}.bars{gap:3px}
+@media(max-width:900px){.hero .in,.two,.mantra,.area{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(6,minmax(0,1fr))}.dates,.letters{grid-template-columns:1fr 1fr}nav .o{display:none}.rem{position:static}}
+@media(max-width:600px){nav .in{gap:12px}.brand{font-size:19px}.brand span{display:none}nav .btn{padding:8px 14px}.chips{grid-template-columns:repeat(4,minmax(0,1fr))}footer .in{grid-template-columns:minmax(0,1fr)}.read>header{align-items:flex-start;flex-direction:column;gap:4px}.bars{gap:3px}
 .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:1px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -74,7 +78,7 @@ footer{background:var(--deep);color:#f0d6b8;font-size:15px}footer .in{display:gr
 </div></div>
 <section class="band sand" id="find"><div class="in"><h2>Find your rashi</h2><p style="margin-top:16px">This horoscope is read from the Moon sign (Janma Rashi), not the Sun sign used in newspapers. Your birth chart shows it. If you don’t have one, use the first sound of your name, as families traditionally do.</p><div class="letters">@@LETTERS</div></div></section>
 <section class="band"><div class="in"><h2>The dates that shape 2027</h2><ol class="dates"><li><b>25 January</b>Guru, retrograde, returns to Karka, his sign of exaltation.</li><li><b>13 April</b>Guru turns direct in Karka.</li><li><b>3 June</b>Shani enters Mesha. Sade Sati previews for Vrishabha.</li><li><b>26 June</b>Guru moves into Simha.</li><li><b>2 August</b>Total solar eclipse across North Africa and Arabia, greatest at about 3:37 pm.</li><li><b>9 August</b>Shani turns retrograde in Mesha.</li><li><b>20 October</b>Shani returns to Meena for the rest of the year.</li><li><b>26 November</b>Guru enters Kanya.</li></ol></div></section>
-<section class="band sand"><div class="in two"><div><h2>How these readings are made</h2></div><div><p>Planet positions are calculated for India time in the sidereal zodiac with the Lahiri ayanamsa. Readings follow gochar, the traditional method of counting each graha’s house from your Moon sign. Other panchangs can differ by a few hours, or by some days for Rahu and Ketu.</p><p>A rashi reading is general. Your own birth chart and dasha can change the picture, and your choices matter more than either.</p></div></div></section>
+<section class="band sand"><div class="in two"><div><h2>How these readings are made</h2></div><div><p>Planet positions are calculated for India time in the sidereal zodiac with the Lahiri ayanamsa. Readings follow gochar, the traditional method of counting each graha’s house from your Moon sign. Other panchangs can differ by a few hours, or by some days for Rahu and Ketu.</p><p>A rashi reading is general. Your own birth chart and dasha can change the picture, and your choices matter more than either.</p><p>Remedies are traditional devotional practices. They do not replace a doctor, a financial adviser or a lawyer.</p></div></div></section>
 </main>
 <footer class="band"><div class="in"><div><p><strong>Disclaimer:</strong> This horoscope is shared for spiritual and cultural interest. It is not medical, legal, financial or professional advice, and no result is promised or guaranteed.</p><p>© 2026 Mantra Shakti. All rights reserved.</p></div><div><p><a href="https://mantrashakti.divyrs.com/">The Mantra Shakti book</a></p><p>Email: <a href="mailto:livelifetricks@gmail.com">livelifetricks@gmail.com</a></p></div></div></footer>
 <script>
@@ -82,7 +86,7 @@ footer{background:var(--deep);color:#f0d6b8;font-size:15px}footer .in{display:gr
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],reads=all('.read'),ids=reads.map(r=>r.id);
 document.documentElement.classList.add('js');
 const show=id=>{reads.forEach(r=>r.classList.toggle('on',r.id===id));all('.wheel a,.chips a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
-const route=()=>{const id=location.hash.slice(1);if(ids.includes(id)){show(id);document.getElementById(id).scrollIntoView()}};
+const route=()=>{const id=location.hash.slice(1),sign=id.split('-')[0];if(ids.includes(sign)&&document.getElementById(id)){show(sign);document.getElementById(id).scrollIntoView()}};
 show(ids[0]);route();addEventListener('hashchange',route);
 }
 </script>

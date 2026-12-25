@@ -1,6 +1,7 @@
 """Builds horoscope-2027.html.  pip install astronomy-engine; python3 build.py
 Positions: geocentric, sidereal (Lahiri), mean lunar node. Months are read at noon IST on the 15th."""
 import astronomy as A, html, math, pathlib
+from content import JUP, SAT, NODE, LORD, REM, HABIT
 HERE = pathlib.Path(__file__).parent
 BUY = "https://pages.razorpay.com/pl_RxRd5BGitVFnyb/view"
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -92,8 +93,18 @@ SH = {1:"Patience with yourself; lighten the load",2:"Budget well and speak with
 RH = {1:"Ambition rises; stay grounded",2:"Care with money and words",3:"Bold effort and communication",4:"Change around home",5:"An active mind; avoid speculation",6:"An edge over rivals and tests",7:"Intense partnerships",8:"Avoid shortcuts and hidden terms",9:"Distant places, new teachers",10:"Visibility at work",11:"Wider network and gains",12:"Foreign links; watch small leaks"}
 def nth(n): return f"{n}{'th' if 10<=n<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')}"
 SADE = {0:"Sade Sati, first phase; middle phase 3 Jun to 20 Oct",1:"Sade Sati previews 3 Jun to 20 Oct",4:"Dhaiya until 3 Jun, and again from 20 Oct",5:"Dhaiya 3 Jun to 20 Oct",8:"Dhaiya until 3 Jun, and again from 20 Oct",9:"Dhaiya 3 Jun to 20 Oct",10:"Sade Sati, last phase; relief 3 Jun to 20 Oct",11:"Sade Sati, middle phase; last phase 3 Jun to 20 Oct"}
+SHANI='<section class="shani"><h3>Extra support for Sade Sati or Dhaiya</h3><p>Read the Hanuman Chalisa on Saturdays, light a sesame oil lamp in the evening, and help an elderly person, a labourer or someone with a disability. Shani is pleased by honesty, patience and service, so expensive rituals are not needed.</p></section>'
 def names(ms): 
     ms=[MON[m] for m in ms]; return ms[0] if len(ms)==1 else ", ".join(ms[:-1])+" and "+ms[-1]
+def area(i, r, k):
+    id_,name=r[0],r[1]; h=lambda s:(s-i)%12+1
+    key,title,off,why=[("career","Career and study",9,"tenth house of work"),("money","Money and savings",1,"second house of wealth"),("love","Love, marriage and family",6,"seventh house of partnership"),("health","Health and rest",0,"first house of the body")][k]
+    P=[("Guru, 25 January to 26 June",JUP[h(3)-1][k]),("Guru, 26 June to 26 November",JUP[h(4)-1][k]),("Guru, from 26 November",JUP[h(5)-1][k]),
+       ("Shani, until 3 June and from 20 October",SAT[h(11)-1][k]),("Shani, 3 June to 20 October",SAT[h(0)-1][k]),("Rahu and Ketu, all year",NODE[h(9)-1][k])]
+    g=LORD[(i+off)%12]; m,dv,day,wor,daan=REM[g]
+    body="".join(f"<h4>{a}</h4><p>{b}</p>" for a,b in P)
+    return f'''<section class="area" id="{id_}-{key}"><div class="txt"><h3>{title}</h3><p class="lead">{r[9+k]}</p>{body}</div>
+<aside class="rem"><h4>Remedies for {title.split(",")[0].split(" and")[0].lower()}</h4><p>{g} rules your {why}, so these are {g} remedies.</p><p class="dev rm" lang="hi">{dv}</p><ul><li><b>Mantra:</b> repeat “{m}” 108 times on {day}, or 11 times daily.</li><li><b>Worship:</b> {wor}</li><li><b>Daan:</b> on {day}, give {daan} to someone in need, within your means.</li><li><b>Daily habit:</b> {HABIT[g][k]}</li></ul></aside></section>'''
 def reading(i, r):
     e=[html.escape(x) for x in r]; id_,n,d,en,lord,mn,md,head,over,car,mon,lov,hea=e
     h=lambda s:(s-i)%12+1
@@ -106,7 +117,8 @@ def reading(i, r):
 <header><span class="dev" lang="hi">{d}</span><div><p>{n} rashi ({en}), ruled by {lord}</p><h2 id="h-{id_}">{head}</h2></div></header>
 <div class="two"><div><p class="lead">{over}</p>{f'<p class="note"><strong>Shani this year:</strong> {SADE[i]}</p>' if i in SADE else ''}</div>
 <figure><figcaption><strong>Your most supported months: {names([m for m in range(12) if sc[m]==hi])}</strong><br>Grahas in a favourable house from your Moon, out of 7. Quietest: {names([m for m in range(12) if sc[m]==lo])}.</figcaption><ol class="bars">{bars}</ol></figure></div>
-<div class="areas"><section><h3>Career and study</h3><p>{car}</p></section><section><h3>Money</h3><p>{mon}</p></section><section><h3>Love and family</h3><p>{lov}</p></section><section><h3>Health and rest</h3><p>{hea}</p></section></div>
+<nav class="jump" aria-label="{n} sections"><a href="#{id_}-career">Career</a><a href="#{id_}-money">Money</a><a href="#{id_}-love">Love and family</a><a href="#{id_}-health">Health</a></nav>
+{"".join(area(i,r,k) for k in range(4))}{SHANI if i in SADE else ""}
 <h3 class="th">What moves, and when</h3><table class="stack"><thead><tr><th>Graha</th><th>Dates</th><th>Place</th><th>Traditional theme</th></tr></thead><tbody>{tr}</tbody></table>
 <aside class="mantra"><div><p>Your mantra for 2027</p><strong class="dev" lang="hi">{md}</strong><span>{mn}</span></div><div><p>A simple way to begin: 11 or 108 calm repetitions each morning. The Mantra Shakti guide shows how to prepare, count and keep going for 7, 21 or 40 days.</p><a class="btn gold" href="{BUY}" target="_blank" rel="noopener noreferrer">Get the guide for ₹199</a></div></aside>
 </article>'''
