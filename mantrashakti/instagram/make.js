@@ -1,28 +1,29 @@
-// node instagram/make.js  -> 1080x1350 Instagram images, one per pair in POSTS
+// node instagram/make.js  -> one 1080x1350 Instagram image per rashi
 const {chromium}=require('playwright'),path=require('path');
-const G={ // zodiac glyphs, 100x100
-mesha:'<path d="M50 92V44C50 20 42 10 29 10 17 10 10 19 10 30c0 10 7 17 16 17M50 44C50 20 58 10 71 10c12 0 19 9 19 20 0 10-7 17-16 17"/>',
-vrishabha:'<circle cx="50" cy="65" r="26"/><path d="M12 9c5 20 18 30 38 30S83 29 88 9"/>'};
-const POSTS=[{file:'01-mesha-vrishabha',signs:[
-{id:'mesha',d:'मेष',n:'Mesha',e:'Aries',h:'Build quietly, then step forward',m:'January, July',md:'ॐ भौमाय नमः',
- q:[['Career','Visible all year. Take the bigger role, with terms in writing.'],['Money','Spend carefully until June. Savings improve after.'],['Love','Patience at home first. Warmth returns from late June.'],['Health','Protect your sleep. Go slower June to October.']]},
-{id:'vrishabha',d:'वृषभ',n:'Vrishabha',e:'Taurus',h:'Gains first, then simplify',m:'March',md:'ॐ शुक्राय नमः',
- q:[['Career','January to May is the time to ask for a raise or client.'],['Money','Collect dues early. Review loans June to October.'],['Love','Comfort and family joy grow from 26 June.'],['Health','Rest matters more from June. Keep evenings quiet.']]}]}];
-const col=s=>`<section class="${s.id}"><div class="med"><svg viewBox="0 0 100 100">${G[s.id]}</svg></div><h2><span class="dev">${s.d}</span>${s.n} <i>(${s.e})</i></h2><p class="h">${s.h}</p><dl>${s.q.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="b"><b>${s.m.includes(',')?'Best months':'Best month'}</b>${s.m}</p><p class="mm"><b>Mantra</b><span class="dev">${s.md}</span></p></section>`;
-const page=p=>`<meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;700;800&family=Tiro+Devanagari+Hindi&display=block" rel=stylesheet><style>
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;display:grid;grid-template-rows:138px 1fr 162px;font:500 28px/1.3 "DM Sans";background:#3d0c05;overflow:hidden}
-header{display:flex;align-items:center;justify-content:space-between;padding:0 52px;color:#ffd978}h1{font:700 76px/1 "Cormorant Garamond"}header span{font:700 34px "Cormorant Garamond";color:#fff3da}
-main{display:grid;grid-template-columns:1fr 1fr}section{padding:30px 44px 26px 52px;display:flex;flex-direction:column;--a:#ffd978;--t:#fff3da;--g:#ffbd4a;background:linear-gradient(160deg,#a5331a,#6a190c 80%);color:var(--t)}
-section:nth-child(2){--a:#8f2412;--t:#2a1914;--g:#8f2412;background:linear-gradient(160deg,#fff3d8,#fbd999);padding:30px 52px 26px 44px}
-.med{width:196px;height:196px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(from -3deg,var(--g) 0 6deg,transparent 6deg 15deg);-webkit-mask:none;position:relative}
-.med::before{content:"";position:absolute;inset:15px;border-radius:50%;background:#7a1f10;border:4px solid var(--g)}section:nth-child(2) .med::before{background:#fff8ea}
-svg{position:relative;width:98px;fill:none;stroke:var(--g);stroke-width:10;stroke-linecap:round}
-h2{text-align:center;font:700 38px/1.1 "Cormorant Garamond"}h2 .dev{display:block;font-size:72px;line-height:1.25;color:var(--a);font-weight:400}h2 i{font-style:normal}.dev{font-family:"Tiro Devanagari Hindi"}
-.h{text-align:center;font:700 33px/1.1 "Cormorant Garamond";color:var(--a);margin:8px 0 14px;white-space:nowrap}
-dl{flex:1;display:flex;flex-direction:column;justify-content:space-between}dt{font-weight:800;color:var(--a);font-size:27px}dd{margin:0 0 6px;font-size:27px;line-height:1.27}
-.b,.mm{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--g);padding:9px 0;font-weight:700}.b{margin-top:8px}.b b,.mm b{color:var(--a);font-weight:800}.mm{padding-bottom:0}.mm .dev{font-size:34px;font-weight:400}
-footer{background:#ffbd4a;color:#3d0c05;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;padding:0 52px;gap:34px}footer b{display:block;font-size:31px;font-weight:800;line-height:1.2}footer div{font-size:26px;white-space:nowrap}footer div+div{background:#3d0c05;color:#fff3da;border-radius:20px;padding:18px 24px;text-align:center}footer div+div b{color:#ffd978}
-</style><header><h1>Rashifal 2027</h1><span><span class="dev" style="font-size:36px;color:#ffd978">ॐ</span> Mantra Shakti</span></header><main>${p.signs.map(col).join('')}</main><footer><div><b>Read your detailed horoscope</b>mantrashakti.divyrs.com<br>Link in bio</div><div><b>Mantra Shakti ebook</b>₹199, link in bio</div></footer>`;
-(async()=>{const b=await chromium.launch();for(const p of POSTS){const t=await b.newPage({viewport:{width:1080,height:1350}});await t.setContent(page(p),{waitUntil:'networkidle'});await t.evaluate(()=>document.fonts.ready);
-console.log(p.file,await t.evaluate(()=>[document.body.scrollHeight,...[...document.querySelectorAll('main,section,.h,dl,footer div')].map(e=>e.scrollWidth-e.clientWidth+'/'+(e.scrollHeight-e.clientHeight))].join(' ')));
-await t.screenshot({path:path.join(__dirname,p.file+'.png')})}await b.close()})()
+const S=[
+{id:'01-mesha',g:'<path d="M50 92V44C50 20 42 10 29 10 17 10 10 19 10 30c0 10 7 17 16 17M50 44C50 20 58 10 71 10c12 0 19 9 19 20 0 10-7 17-16 17"/>',
+ d:'मेष',n:'Mesha',e:'Aries',h:'Build quietly, then step forward',bm:['Best months','January, July'],md:'ॐ भौमाय नमः',mn:'Om Bhaumaya Namah',day:'Chant 108 times on Tuesday',
+ q:[['Career','Your work is visible all year. Take the bigger role, but get the terms in writing.'],['Money','Expenses run high until June. Keep a reserve. Savings improve in the second half.'],['Love','Home needs patience first. Warmth and romance return from late June.'],['Health','Protect your sleep. Go slower from June to October and eat on time.']]},
+{id:'02-vrishabha',light:1,g:'<circle cx="50" cy="65" r="26"/><path d="M12 9c5 20 18 30 38 30S83 29 88 9"/>',
+ d:'वृषभ',n:'Vrishabha',e:'Taurus',h:'Gains first, then simplify',bm:['Best month','March'],md:'ॐ शुक्राय नमः',mn:'Om Shukraya Namah',day:'Chant 108 times on Friday',
+ q:[['Career','January to May is the time to ask for a raise or a new client.'],['Money','Collect dues and save early. Review loans and spending from June to October.'],['Love','Comfort and family joy grow from 26 June. Be gentle with siblings early on.'],['Health','Rest matters more from June. Keep evenings quiet and leave work outside the bedroom.']]}];
+const page=s=>`<meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@500;700;800&family=Tiro+Devanagari+Hindi&display=block" rel=stylesheet><style>
+*{box-sizing:border-box;margin:0}body{--a:#ffd978;--t:#fff3da;--g:#ffbd4a;--in:#7a1f10;width:1080px;height:1350px;display:grid;grid-template-rows:auto auto 1fr auto 150px;font:500 32px/1.32 "DM Sans";color:var(--t);background:radial-gradient(circle at 24% 24%,#b5401f,#7c2010 45%,#4a1007);overflow:hidden}
+body.l{--a:#8f2412;--t:#2a1914;--g:#8f2412;--in:#fff8ea;background:radial-gradient(circle at 24% 24%,#fffaf0,#ffeac2 50%,#f8cf86)}
+.c{font-family:"Cormorant Garamond";font-weight:700}.dev{font-family:"Tiro Devanagari Hindi";font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:44px 64px 0;font-size:44px;line-height:1}header b{color:var(--a)}
+.top{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;padding:22px 64px 20px}
+.med{width:340px;height:340px;border-radius:50%;display:grid;place-items:center;position:relative;background:repeating-conic-gradient(from -3deg,var(--g) 0 6deg,transparent 6deg 15deg)}.med::before{content:"";position:absolute;inset:25px;border-radius:50%;background:var(--in);border:6px solid var(--g)}
+svg{position:relative;width:170px;fill:none;stroke:var(--g);stroke-width:10;stroke-linecap:round}
+h1{font-size:150px;line-height:1.2;color:var(--a)}h2{font-size:58px;line-height:1}.h{font-size:44px;line-height:1.05;color:var(--a);margin-top:16px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:0 52px;margin:0 64px;border-top:3px solid var(--g);align-content:space-evenly}h3{font-size:36px;font-weight:800;color:var(--a);margin-bottom:4px}
+.r{margin:0 64px 34px;display:grid;grid-template-columns:1fr 1.75fr;border:3px solid var(--g);border-radius:26px}.r>div{padding:18px 28px}.r>div+div{border-left:3px solid var(--g);display:grid;grid-template-columns:auto 1fr;gap:0 26px;align-items:center}.r b{display:block;color:var(--a);font-size:29px}.r .dev{font-size:50px;line-height:1.3;white-space:nowrap}.r small{font-size:26px;line-height:1.3}.r strong{font-size:33px}
+footer{background:#3d0c05;color:#fff3da;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:0 64px;gap:30px;font-size:29px}footer b{display:block;color:#ffd978;font-size:33px;line-height:1.25;white-space:nowrap}footer div+div{background:#ffbd4a;color:#3d0c05;border-radius:20px;padding:14px 20px;text-align:center}footer div+div b{color:#3d0c05}
+</style><body class="${s.light?'l':''}"><header class=c><b>Rashifal 2027</b><span><span class=dev>ॐ</span> Mantra Shakti</span></header>
+<div class=top><div class=med><svg viewBox="0 0 100 100">${s.g}</svg></div><div><h1 class=dev>${s.d}</h1><h2 class=c>${s.n} (${s.e})</h2><p class="h c">${s.h}</p></div></div>
+<main>${s.q.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</main>
+<div class=r><div><b>${s.bm[0]}</b><strong>${s.bm[1]}</strong></div><div><span class=dev>${s.md}</span><small><b>Remedy</b>${s.day}</small></div></div>
+<footer><div><b>Read your detailed horoscope</b>mantrashakti.divyrs.com</div><div><b>Mantra Shakti ebook</b>₹199, link in bio</div></footer>`;
+(async()=>{const b=await chromium.launch();await Promise.all(S.map(async s=>{const t=await b.newPage({viewport:{width:1080,height:1350}});await t.setContent(page(s),{waitUntil:'networkidle'});await t.evaluate(()=>document.fonts.ready);
+console.log(s.id,await t.evaluate(()=>[document.body.scrollHeight,...[...document.querySelectorAll('main,.top>div,.r>div,footer div')].map(e=>e.scrollWidth-e.clientWidth+'/'+(e.scrollHeight-e.clientHeight))].join(' ')));
+await t.screenshot({path:path.join(__dirname,s.id+'.png')})}));await b.close()})()
